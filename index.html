@@ -30,17 +30,17 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: blur(18px) brightness(0.45) saturate(1.15);
+            filter: blur(16px) brightness(0.6) saturate(1.2);
             transform: scale(1.12);
             z-index: -2;
             pointer-events: none;
         }
 
-        /* Тёмно-красная виньетка под стиль Code.png */
+        /* Лёгкая тёмно-красная виньетка */
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(25, 8, 12, 0.25) 0%, rgba(5, 5, 7, 0.72) 100%);
+            background: radial-gradient(circle at center, rgba(25, 8, 12, 0.2) 0%, rgba(5, 5, 7, 0.65) 100%);
             z-index: -1;
             pointer-events: none;
         }
@@ -54,7 +54,7 @@
             gap: 16px;
             padding: 22px 24px;
             border-radius: 24px;
-            background: rgba(14, 10, 13, 0.56);
+            background: rgba(14, 10, 13, 0.52);
             backdrop-filter: blur(36px) saturate(140%);
             -webkit-backdrop-filter: blur(36px) saturate(140%);
             border: 1px solid rgba(255, 68, 90, 0.22);
@@ -166,10 +166,7 @@
     </style>
 </head>
 <body>
-    <!-- Укажи точное имя видеофайла внутри папки movies -->
-    <video class="bg-video" autoplay muted loop playsinline>
-        <source src="movies/bg.mp4" type="video/mp4">
-    </video>
+    <video id="bgVideo" class="bg-video" autoplay muted playsinline></video>
     <div class="bg-overlay"></div>
 
     <main class="glass-modal">
@@ -189,5 +186,20 @@
             <img class="code-img" src="Code.png" alt="AgroVision source code">
         </section>
     </main>
+
+    <script>
+        const playlist = ["movies/1.mp4", "movies/2.mp4", "movies/3.mp4"];
+        let current = 0;
+        const video = document.getElementById("bgVideo");
+
+        function playNext() {
+            video.src = playlist[current];
+            video.play().catch(() => {});
+            current = (current + 1) % playlist.length;
+        }
+
+        video.addEventListener("ended", playNext);
+        playNext();
+    </script>
 </body>
 </html>
