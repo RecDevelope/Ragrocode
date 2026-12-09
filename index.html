@@ -23,7 +23,6 @@
             padding: 20px;
         }
 
-        /* Заблюренное видео на фоне (~60%) */
         .bg-video {
             position: fixed;
             inset: 0;
@@ -36,7 +35,6 @@
             pointer-events: none;
         }
 
-        /* Лёгкая тёмно-красная виньетка */
         .bg-overlay {
             position: fixed;
             inset: 0;
@@ -45,7 +43,6 @@
             pointer-events: none;
         }
 
-        /* Центральная стеклянная модалка (~80% блюр) */
         .glass-modal {
             width: min(920px, 95vw);
             max-height: 90vh;
@@ -72,7 +69,14 @@
             padding-bottom: 4px;
         }
 
-        .tg-link {
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tg-link, .brief-btn {
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -83,14 +87,29 @@
             font-weight: 600;
             font-size: 15px;
             letter-spacing: 0.2px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .tg-link {
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
         }
 
         .tg-link:hover {
             background: rgba(42, 171, 238, 0.2);
             border-color: rgba(42, 171, 238, 0.55);
+            transform: translateY(-1px);
+        }
+
+        .brief-btn {
+            background: rgba(255, 59, 87, 0.18);
+            border: 1px solid rgba(255, 59, 87, 0.45);
+        }
+
+        .brief-btn:hover {
+            background: rgba(255, 59, 87, 0.32);
+            border-color: rgba(255, 59, 87, 0.8);
             transform: translateY(-1px);
         }
 
@@ -154,13 +173,208 @@
             background: rgba(255, 59, 87, 0.75);
         }
 
+        /* ===== МОДАЛКА "КРАТКО" ===== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 3, 6, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .brief-dialog {
+            width: min(860px, 95vw);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 22px 24px;
+            border-radius: 22px;
+            background: rgba(18, 12, 16, 0.86);
+            backdrop-filter: blur(36px);
+            -webkit-backdrop-filter: blur(36px);
+            border: 1px solid rgba(255, 68, 90, 0.28);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        .brief-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brief-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 59, 87, 0.25);
+            border-color: rgba(255, 59, 87, 0.6);
+        }
+
+        /* Список главных частей */
+        .parts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+        }
+
+        .part-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            cursor: pointer;
+            text-align: left;
+            color: #fff;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .part-item:hover {
+            background: rgba(255, 59, 87, 0.14);
+            border-color: rgba(255, 59, 87, 0.45);
+            transform: translateX(4px);
+        }
+
+        .part-num {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ff4d67;
+            background: rgba(255, 59, 87, 0.14);
+            padding: 6px 10px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .part-info {
+            flex: 1;
+        }
+
+        .part-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .part-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .part-arrow {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Просмотрщик PNG со стрелками */
+        .viewer-wrap {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .viewer-wrap.active {
+            display: flex;
+        }
+
+        .viewer-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #070507;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 68, 90, 0.2);
+            overflow: hidden;
+            min-height: 260px;
+            max-height: 66vh;
+        }
+
+        .viewer-img {
+            max-width: 100%;
+            max-height: 66vh;
+            object-fit: contain;
+            display: block;
+            user-select: none;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(15, 10, 14, 0.72);
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(255, 59, 87, 0.75);
+            border-color: rgba(255, 59, 87, 1);
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .nav-prev { left: 12px; }
+        .nav-next { right: 12px; }
+
+        .viewer-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
         @media (max-width: 600px) {
-            .glass-modal {
+            .glass-modal, .brief-dialog {
                 padding: 16px;
                 border-radius: 18px;
             }
             .code-viewport {
                 max-height: 68vh;
+            }
+            .nav-arrow {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
             }
         }
     </style>
@@ -171,10 +385,13 @@
 
     <main class="glass-modal">
         <header class="modal-header">
-            <a class="tg-link" href="https://t.me/RecDeveloper" target="_blank" rel="noopener noreferrer">
-                <img class="tg-icon" src="telegram.png" alt="Telegram">
-                <span>@RecDeveloper</span>
-            </a>
+            <div class="header-left">
+                <a class="tg-link" href="https://t.me/RecDeveloper" target="_blank" rel="noopener noreferrer">
+                    <img class="tg-icon" src="telegram.png" alt="Telegram">
+                    <span>@RecDeveloper</span>
+                </a>
+                <button class="brief-btn" id="openBriefBtn" type="button">⚡ Кратко</button>
+            </div>
 
             <div class="code-hint">
                 <span class="dot"></span>
@@ -187,19 +404,160 @@
         </section>
     </main>
 
+    <!-- Модалка "Кратко" -->
+    <div class="modal-backdrop" id="briefModal">
+        <div class="brief-dialog">
+            <div class="brief-top">
+                <div class="brief-title" id="briefTitle">Главные части кода</div>
+                <div style="display:flex; gap:8px;">
+                    <button class="icon-btn" id="backToListBtn" type="button" style="display:none;">← К списку</button>
+                    <button class="icon-btn" id="closeBriefBtn" type="button">✕</button>
+                </div>
+            </div>
+
+            <div class="parts-list" id="partsList"></div>
+
+            <div class="viewer-wrap" id="viewerWrap">
+                <div class="viewer-stage" id="viewerStage">
+                    <button class="nav-arrow nav-prev" id="prevBtn" type="button" aria-label="Предыдущий">‹</button>
+                    <img class="viewer-img" id="viewerImg" src="" alt="Фрагмент кода">
+                    <button class="nav-arrow nav-next" id="nextBtn" type="button" aria-label="Следующий">›</button>
+                </div>
+                <div class="viewer-footer">
+                    <span id="viewerDesc"></span>
+                    <span id="viewerCounter"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // Фоновый плейлист видео
         const playlist = ["movies/1.mp4", "movies/2.mp4", "movies/3.mp4"];
-        let current = 0;
+        let currentVideo = 0;
         const video = document.getElementById("bgVideo");
 
-        function playNext() {
-            video.src = playlist[current];
+        function playNextVideo() {
+            video.src = playlist[currentVideo];
             video.play().catch(() => {});
-            current = (current + 1) % playlist.length;
+            currentVideo = (currentVideo + 1) % playlist.length;
+        }
+        video.addEventListener("ended", playNextVideo);
+        playNextVideo();
+
+        // Главные части кода для модалки "Кратко"
+        const codeParts = [
+            {
+                title: "Конфигурация Open-Vocabulary",
+                desc: "Настройка классов растений и фоновых объектов для YOLOv8-World",
+                src: "part_config.png"
+            },
+            {
+                title: "Ядро детектора AgroVision",
+                desc: "Локальный инференс нейросети и отсечка мелкого шума по площади",
+                src: "part_pipeline.png"
+            },
+            {
+                title: "Защита от смаза: оператор Лапласа",
+                desc: "Математический отбор 3 самых чётких кадров из буфера полёта",
+                src: "part_sharpness.png"
+            },
+            {
+                title: "Диагностика через ИИ-агронома",
+                desc: "Кодирование лучших кадров и отправка в мультимодальную VLM",
+                src: "part_ai.png"
+            }
+        ];
+
+        const briefModal = document.getElementById("briefModal");
+        const briefTitle = document.getElementById("briefTitle");
+        const partsList = document.getElementById("partsList");
+        const viewerWrap = document.getElementById("viewerWrap");
+        const viewerStage = document.getElementById("viewerStage");
+        const viewerImg = document.getElementById("viewerImg");
+        const viewerDesc = document.getElementById("viewerDesc");
+        const viewerCounter = document.getElementById("viewerCounter");
+        const backToListBtn = document.getElementById("backToListBtn");
+
+        let activeIndex = 0;
+        let isViewingImage = false;
+
+        // Рендер списка
+        codeParts.forEach((part, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "part-item";
+            btn.type = "button";
+            btn.innerHTML = `
+                <span class="part-num">0${idx + 1}</span>
+                <div class="part-info">
+                    <div class="part-name">${part.title}</div>
+                    <div class="part-desc">${part.desc}</div>
+                </div>
+                <span class="part-arrow">→</span>
+            `;
+            btn.addEventListener("click", () => openViewer(idx));
+            partsList.appendChild(btn);
+        });
+
+        function showList() {
+            isViewingImage = false;
+            briefTitle.textContent = "Главные части кода";
+            partsList.style.display = "flex";
+            viewerWrap.classList.remove("active");
+            backToListBtn.style.display = "none";
         }
 
-        video.addEventListener("ended", playNext);
-        playNext();
+        function openViewer(idx) {
+            activeIndex = (idx + codeParts.length) % codeParts.length;
+            const part = codeParts[activeIndex];
+            isViewingImage = true;
+            briefTitle.textContent = part.title;
+            viewerImg.src = part.src;
+            viewerDesc.textContent = part.desc;
+            viewerCounter.textContent = `${activeIndex + 1} / ${codeParts.length}`;
+            partsList.style.display = "none";
+            viewerWrap.classList.add("active");
+            backToListBtn.style.display = "inline-block";
+        }
+
+        function closeModal() {
+            briefModal.classList.remove("open");
+            showList();
+        }
+
+        document.getElementById("openBriefBtn").addEventListener("click", () => {
+            showList();
+            briefModal.classList.add("open");
+        });
+        document.getElementById("closeBriefBtn").addEventListener("click", closeModal);
+        backToListBtn.addEventListener("click", showList);
+        document.getElementById("prevBtn").addEventListener("click", () => openViewer(activeIndex - 1));
+        document.getElementById("nextBtn").addEventListener("click", () => openViewer(activeIndex + 1));
+
+        briefModal.addEventListener("click", (e) => {
+            if (e.target === briefModal) closeModal();
+        });
+
+        // Управление с клавиатуры (влево / вправо / Esc)
+        document.addEventListener("keydown", (e) => {
+            if (!briefModal.classList.contains("open")) return;
+            if (e.key === "Escape") closeModal();
+            if (!isViewingImage) return;
+            if (e.key === "ArrowLeft") openViewer(activeIndex - 1);
+            if (e.key === "ArrowRight") openViewer(activeIndex + 1);
+        });
+
+        // Свайп пальцем на телефоне
+        let touchStartX = 0;
+        viewerStage.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        viewerStage.addEventListener("touchend", (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(dx) > 40) {
+                openViewer(dx > 0 ? activeIndex - 1 : activeIndex + 1);
+            }
+        }, { passive: true });
     </script>
 </body>
 </html>
